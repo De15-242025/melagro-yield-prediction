@@ -1,0 +1,11 @@
+services:
+  melagro-yield:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    environment:
+      APP_DATA_DIR: /app/storage
+      APP_PASSWORD: ${APP_PASSWORD:-}
+    volumes:
+      - ./storage:/app/storage
